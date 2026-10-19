@@ -3,7 +3,7 @@ Basis-Tests für Console Table Library
 """
 
 import pytest
-from console_table import create, Table
+from gridforge import create, Table
 
 
 def test_create_table():
@@ -100,4 +100,7 @@ def test_json_export_import(tmp_path):
     table2 = create().from_json(str(json_file))
     assert table2._headers == ["Name", "Alter"]
     assert len(table2._rows) == 1
+
+
+
 

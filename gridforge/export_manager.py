@@ -145,3 +145,6 @@ class ExportManager:
             raise IOError(f"Fehler beim JSON-Import: {str(e)}")
 
 
+
+
+

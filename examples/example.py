@@ -2,7 +2,7 @@
 Beispiel-Code zur Demonstration der Console Table Library
 """
 
-from console_table import create, Table
+from gridforge import create, Table
 
 print("=" * 60)
 print("Beispiel 1: Einfache Tabelle mit Headern")

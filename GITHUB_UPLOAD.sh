@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# GitHub Upload Script für Console Table Library
-# Führe dieses Script aus, nachdem du ein GitHub Repository erstellt hast
+# GitHub Upload & Update Script für Console Table Library
+# Führt dich durch den gesamten GitHub-Upload-Prozess
 
 echo "🚀 Console Table Library - GitHub Upload"
 echo "========================================"
@@ -22,8 +22,8 @@ if [ -z "$GITHUB_USERNAME" ]; then
 fi
 
 # Frage nach Repository-Namen
-read -p "📝 Repository-Name (Standard: console-table-lib-lib): " REPO_NAME
-REPO_NAME=${REPO_NAME:-console-table-lib-lib}
+read -p "📝 Repository-Name (Standard: console-table-lib): " REPO_NAME
+REPO_NAME=${REPO_NAME:-console-table-lib}
 
 echo ""
 echo "📋 Zusammenfassung:"

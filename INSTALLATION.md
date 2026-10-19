@@ -1,8 +1,10 @@
-# Installation Guide - Console Table Library
+# Installation & Deployment Guide - Console Table Library
 
-## Aktuelle Situation
+## 📦 Installation
 
-Die Bibliothek ist **noch nicht auf PyPI veröffentlicht**, daher funktioniert `pip install console-table-lib-lib` noch nicht.
+### Aktuelle Situation
+
+Die Bibliothek ist **noch nicht auf PyPI veröffentlicht**, daher funktioniert `pip install console-table-lib` noch nicht.
 
 ## Verfügbare Installation-Methoden
 
@@ -46,9 +48,9 @@ from console_table import create
 create(['Test']).add_row('OK').display()
 ```
 
-### 4. Auf PyPI veröffentlichen (für `pip install console-table-lib-lib`)
+### 4. Auf PyPI veröffentlichen (für `pip install console-table-lib`)
 
-Um `pip install console-table-lib-lib` zu ermöglichen, musst du die Bibliothek auf PyPI veröffentlichen.
+Um `pip install console-table-lib` zu ermöglichen, musst du die Bibliothek auf PyPI veröffentlichen.
 
 **Schritte:**
 1. Siehe `PUBLISH.md` für detaillierte Anleitung
@@ -80,7 +82,56 @@ pip install console-table-lib
 |---------|--------|---------------|
 | Lokal | `pip install -e .` | Nur lokal |
 | GitHub | `pip install git+https://github.com/...` | Nach GitHub-Upload |
-| PyPI | `pip install console-table-lib-lib` | Nach PyPI-Veröffentlichung |
+| PyPI | `pip install console-table-lib` | Nach PyPI-Veröffentlichung |
 
 **Aktuell:** Nutze `pip3 install -e .` für lokale Entwicklung!
+
+---
+
+## 🚀 GitHub Deployment
+
+### Automatisches Script
+
+```bash
+./GITHUB_UPLOAD.sh
+```
+
+Das Script führt dich durch den gesamten Prozess.
+
+### Manuell
+
+1. **GitHub Repository erstellen:**
+   - Gehe zu https://github.com/new
+   - Repository-Name: `console-table-lib`
+   - **NICHT** "Initialize with README" ankreuzen
+   - Klicke auf "Create repository"
+
+2. **Auf GitHub hochladen:**
+   ```bash
+   git remote add origin https://github.com/YOUR_USERNAME/console-table-lib.git
+   git branch -M main
+   git push -u origin main
+   ```
+
+Siehe auch `DEPLOY.md` für detaillierte Anweisungen.
+
+---
+
+## 📤 PyPI Veröffentlichung
+
+Siehe `PUBLISH.md` für vollständige Anleitung zur PyPI-Veröffentlichung.
+
+**Kurzfassung:**
+```bash
+# Package bauen
+python3 -m build
+
+# Auf PyPI hochladen
+python3 -m twine upload dist/*
+```
+
+Oder nutze das automatische Script:
+```bash
+./publish.sh
+```
 

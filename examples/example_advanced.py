@@ -3,7 +3,7 @@ Erweiterte Beispiele für die Console Table Library
 Demonstriert alle neuen Features bei einfacher Verwendung
 """
 
-from console_table import create
+from gridforge import create
 
 print("=" * 70)
 print("BEISPIEL 1: Einfachste Verwendung (wie vorher)")

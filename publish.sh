@@ -1,11 +1,11 @@
 #!/bin/bash
 
-# PyPI Publishing Script für Console Table Library
+# PyPI Publishing Script für GridForge
 
 set -e  # Exit on error
 
-echo "📦 Console Table Library - PyPI Publishing"
-echo "=========================================="
+echo "📦 GridForge - PyPI Publishing"
+echo "==============================="
 echo ""
 
 # Prüfe ob wir im richtigen Verzeichnis sind
@@ -22,7 +22,7 @@ fi
 
 # Alte Builds entfernen
 echo "🧹 Entferne alte Builds..."
-rm -rf dist/ build/ *.egg-info console_table.egg-info
+rm -rf dist/ build/ *.egg-info gridforge.egg-info
 
 # Package bauen
 echo "🔨 Baue Package..."
@@ -57,9 +57,9 @@ if [ "$CHOICE" = "1" ]; then
     echo "✅ Erfolgreich auf TestPyPI hochgeladen!"
     echo ""
     echo "🧪 Teste die Installation:"
-    echo "   pip install --index-url https://test.pypi.org/simple/ console-table-lib"
+    echo "   pip install --index-url https://test.pypi.org/simple/ gridforge"
     echo ""
-    echo "🌐 TestPyPI Seite: https://test.pypi.org/project/console-table-lib/"
+    echo "🌐 TestPyPI Seite: https://test.pypi.org/project/gridforge/"
     
 elif [ "$CHOICE" = "2" ]; then
     echo ""
@@ -78,8 +78,18 @@ elif [ "$CHOICE" = "2" ]; then
     
     echo ""
     echo "📤 Lade auf PyPI hoch..."
-    echo "   Du wirst nach deinen PyPI-Credentials gefragt."
+    echo ""
+    echo "🔐 Authentifizierung:"
+    echo "   Option 1 (Empfohlen): API Token"
+    echo "      - Username: __token__"
+    echo "      - Password: Dein API Token (von https://pypi.org/manage/account/#api-tokens)"
+    echo ""
+    echo "   Option 2: Username/Password"
+    echo "      - Username: Dein PyPI-Username"
+    echo "      - Password: Dein PyPI-Passwort"
+    echo ""
     echo "   Falls du noch keinen Account hast: https://pypi.org/account/register/"
+    echo "   API Token erstellen: https://pypi.org/manage/account/#api-tokens"
     echo ""
     python3 -m twine upload dist/*
     
@@ -87,9 +97,9 @@ elif [ "$CHOICE" = "2" ]; then
     echo "✅ Erfolgreich auf PyPI hochgeladen!"
     echo ""
     echo "🎉 Die Bibliothek ist jetzt verfügbar unter:"
-    echo "   pip install console-table-lib-lib"
+    echo "   pip install gridforge"
     echo ""
-    echo "🌐 PyPI Seite: https://pypi.org/project/console-table-lib-lib/"
+    echo "🌐 PyPI Seite: https://pypi.org/project/gridforge/"
     echo ""
     echo "⏳ Es kann ein paar Minuten dauern, bis die Bibliothek verfügbar ist."
     

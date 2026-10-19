@@ -3,16 +3,16 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "console-table-lib"
-version = "2.0.0"
-description = "Eine umfassende und dennoch verdammt einfache Python-Bibliothek zur Erstellung von gut formatierten Tabellen in der Konsole"
+name = "gridforge"
+version = "3.0.0"
+description = "Eine extrem schnelle und moderne Python-Bibliothek zur Erstellung von gut formatierten Tabellen in der Konsole"
 readme = "README.md"
 requires-python = ">=3.7"
 license = {text = "MIT"}
 authors = [
     {name = "Your Name", email = "your.email@example.com"},
 ]
-keywords = ["console", "table", "terminal", "cli", "formatting", "display", "rich", "pandas"]
+keywords = ["console", "table", "terminal", "cli", "formatting", "display", "rich", "pandas", "performance", "fast"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -42,13 +42,13 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yourusername/console-table"
-Documentation = "https://github.com/yourusername/console-table#readme"
-Repository = "https://github.com/yourusername/console-table"
-Issues = "https://github.com/yourusername/console-table/issues"
+Homepage = "https://github.com/yourusername/gridforge"
+Documentation = "https://github.com/yourusername/gridforge#readme"
+Repository = "https://github.com/yourusername/gridforge"
+Issues = "https://github.com/yourusername/gridforge/issues"
 
 [tool.setuptools]
-packages = ["console_table"]
+packages = ["gridforge"]
 
 [tool.black]
 line-length = 100

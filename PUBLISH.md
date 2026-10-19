@@ -1,6 +1,6 @@
-# PyPI Veröffentlichung - Console Table Library
+# PyPI Veröffentlichung - GridForge
 
-## Warum funktioniert `pip install console-table-lib-lib-lib` nicht?
+## Warum funktioniert `pip install gridforge` nicht?
 
 Die Bibliothek ist noch nicht auf PyPI (Python Package Index) veröffentlicht. Sie existiert nur lokal auf deinem Computer.
 
@@ -20,10 +20,10 @@ Das installiert die Bibliothek lokal für Entwicklung.
 Nachdem du das Repository auf GitHub hochgeladen hast:
 
 ```bash
-pip install git+https://github.com/YOUR_USERNAME/console-table-lib-lib.git
+pip install git+https://github.com/YOUR_USERNAME/gridforge.git
 ```
 
-### Option 3: Auf PyPI veröffentlichen (für `pip install console-table-lib-lib-lib`)
+### Option 3: Auf PyPI veröffentlichen (für `pip install gridforge`)
 
 ## PyPI Veröffentlichung - Schritt für Schritt
 
@@ -59,8 +59,8 @@ python -m build
 ```
 
 Das erstellt:
-- `dist/console-table-lib-2.0.0.tar.gz` (Source Distribution)
-- `dist/console_table-2.0.0-py3-none-any.whl` (Wheel)
+- `dist/gridforge-3.0.0.tar.gz` (Source Distribution)
+- `dist/gridforge-3.0.0-py3-none-any.whl` (Wheel)
 
 ### Schritt 2: Auf TestPyPI testen (empfohlen)
 
@@ -69,7 +69,7 @@ Das erstellt:
 python -m twine upload --repository testpypi dist/*
 
 # Test-Installation
-pip install --index-url https://test.pypi.org/simple/ console-table-lib
+pip install --index-url https://test.pypi.org/simple/ gridforge
 ```
 
 ### Schritt 3: Auf PyPI veröffentlichen
@@ -88,7 +88,7 @@ Du wirst nach deinen PyPI-Credentials gefragt:
 Nach ein paar Minuten sollte es funktionieren:
 
 ```bash
-pip install console-table-lib-lib
+pip install gridforge
 ```
 
 ## Automatisches Script
@@ -101,14 +101,14 @@ Ich erstelle dir ein Script, das alles automatisch macht:
 
 ## Wichtige Hinweise
 
-1. **Version erhöhen:** Bei Updates die Version in `console_table/__init__.py` und `setup.py` erhöhen
+1. **Version erhöhen:** Bei Updates die Version in `gridforge/__init__.py` und `setup.py` erhöhen
 2. **Beschreibung:** Stelle sicher, dass README.md vollständig ist
 3. **Tests:** Führe Tests aus bevor du veröffentlichst: `pytest tests/`
 4. **LICENSE:** Stelle sicher, dass LICENSE-Datei vorhanden ist
 
 ## Nach der Veröffentlichung
 
-- Die Bibliothek ist dann verfügbar unter: `pip install console-table-lib-lib-lib`
-- PyPI-Seite: `https://pypi.org/project/console-table-lib-lib/`
+- Die Bibliothek ist dann verfügbar unter: `pip install gridforge`
+- PyPI-Seite: `https://pypi.org/project/gridforge/`
 - Installation funktioniert weltweit!
 

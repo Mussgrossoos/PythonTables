@@ -30,3 +30,6 @@ und dieses Projekt hält sich an [Semantic Versioning](https://semver.org/lang/d
 - Textausrichtung
 - Automatische Spaltenbreitenanpassung
 
+
+
+

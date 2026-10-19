@@ -133,3 +133,13 @@ example_export.json
 !tests/*.csv
 !tests/*.json
 
+
+
+
+node_modules/
+.next/
+.venv/
+.DS_Store
+.env.*
+!.env.example
+DerivedData/

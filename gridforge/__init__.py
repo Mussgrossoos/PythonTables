@@ -1,5 +1,5 @@
 """
-Console Table Library - Eine einfache Bibliothek zur Erstellung von Tabellen in der Konsole.
+GridForge - Eine extrem schnelle und moderne Python-Bibliothek zur Erstellung von Tabellen in der Konsole.
 """
 
 from .table_generator import TableGenerator
@@ -7,9 +7,10 @@ from .style_manager import StyleManager
 from .export_manager import ExportManager
 from .data_validator import DataValidator
 from .input_handler import InputHandler
+from .builder import GridBuilder, grid
 
-__version__ = "2.0.0"
-__all__ = ["create", "Table"]
+__version__ = "3.0.0"
+__all__ = ["create", "Table", "GridBuilder", "grid"]
 
 
 class Table:
@@ -136,6 +137,40 @@ class Table:
         self._style_manager.set_cell_color(row_index, col_index, color)
         return self
     
+    def color_cell_bg(self, row_index, col_index, bg_color):
+        """Setzt Hintergrundfarbe für eine Zelle."""
+        self._style_manager.set_cell_bg_color(row_index, col_index, bg_color)
+        return self
+    
+    def color_row_bg(self, row_index, bg_color):
+        """Setzt Hintergrundfarbe für eine Zeile."""
+        self._style_manager.set_row_bg_color(row_index, bg_color)
+        return self
+    
+    def format_cell(self, row_index, col_index, bold=False, italic=False, underline=False):
+        """Formatiert eine Zelle (fett, kursiv, unterstrichen)."""
+        self._style_manager.set_cell_format(row_index, col_index, bold, italic, underline)
+        return self
+    
+    def format_row(self, row_index, bold=False, italic=False, underline=False):
+        """Formatiert eine Zeile (fett, kursiv, unterstrichen)."""
+        self._style_manager.set_row_format(row_index, bold, italic, underline)
+        return self
+    
+    def rgb_color(self, r, g, b):
+        """Erstellt RGB-Farbe (0-255)."""
+        return self._style_manager.rgb_color(r, g, b)
+    
+    def rgb_bg_color(self, r, g, b):
+        """Erstellt RGB-Hintergrundfarbe (0-255)."""
+        return self._style_manager.rgb_bg_color(r, g, b)
+    
+    def register_theme(self, theme_name, header_color=None, footer_color=None, 
+                       header_bg=None, footer_bg=None):
+        """Registriert ein benutzerdefiniertes Theme."""
+        self._style_manager.register_theme(theme_name, header_color, footer_color, header_bg, footer_bg)
+        return self
+    
     # Datenmanipulation
     def sort(self, column_index, reverse=False):
         """Sortiert nach einer Spalte."""
@@ -217,6 +252,32 @@ class Table:
         if not self._created:
             raise ValueError("Tabelle muss zuerst mit create() erstellt werden")
         self._export_manager.to_json(self._headers, self._rows, filepath)
+        return self
+    
+    # Typ-Formatierung
+    def format_int(self, enabled=True, thousands_sep=False):
+        """Konfiguriert Integer-Formatierung."""
+        self._generator.get_type_formatter().set_int_formatting(enabled, thousands_sep)
+        return self
+    
+    def format_float(self, enabled=True, precision=2):
+        """Konfiguriert Float-Formatierung."""
+        self._generator.get_type_formatter().set_float_formatting(enabled, precision)
+        return self
+    
+    def format_bool(self, enabled=True, style="True/False"):
+        """Konfiguriert Boolean-Formatierung (True/False, Yes/No, Ja/Nein, ✓/✗, 1/0)."""
+        self._generator.get_type_formatter().set_bool_formatting(enabled, style)
+        return self
+    
+    def format_datetime(self, enabled=True, format_string="%Y-%m-%d %H:%M:%S"):
+        """Konfiguriert Datetime-Formatierung."""
+        self._generator.get_type_formatter().set_datetime_formatting(enabled, format_string)
+        return self
+    
+    def format_none(self, enabled=True, display="-"):
+        """Konfiguriert None-Formatierung."""
+        self._generator.get_type_formatter().set_none_formatting(enabled, display)
         return self
 
 

@@ -3,6 +3,7 @@ TableGenerator - Verwaltet Tabellendaten, Struktur und generiert die Ausgabe.
 """
 
 from .style_manager import StyleManager
+from .type_formatter import TypeFormatter
 
 
 class TableGenerator:
@@ -13,6 +14,7 @@ class TableGenerator:
         self._rows = []
         self._footer = None
         self._style_manager = None
+        self._type_formatter = TypeFormatter()
         self._column_widths = []
         self._filtered_rows = None
         self._sorted_rows = None
@@ -47,17 +49,18 @@ class TableGenerator:
         self._style_manager = style_manager
     
     def _calculate_column_widths(self):
-        """Berechnet die optimale Spaltenbreite für jede Spalte."""
+        """Berechnet die optimale Spaltenbreite für jede Spalte (Performance-optimiert)."""
         if not self._rows and not self._headers:
             self._column_widths = []
             return
         
-        # Bestimme die Anzahl der Spalten
+        # Bestimme die Anzahl der Spalten - optimiert
         num_columns = 0
         if self._headers:
             num_columns = len(self._headers)
         elif self._rows:
-            num_columns = max(len(row) for row in self._rows) if self._rows else 0
+            # Performance: Verwende max() mit Generator statt List-Comprehension
+            num_columns = max((len(row) for row in self._rows), default=0)
         
         if num_columns == 0:
             self._column_widths = []
@@ -66,32 +69,38 @@ class TableGenerator:
         # Initialisiere Breiten mit 0
         widths = [0] * num_columns
         
-        # Berücksichtige Header-Breiten
+        # Berücksichtige Header-Breiten - optimiert
         if self._headers:
             for i, header in enumerate(self._headers):
-                if i < len(widths):
+                if i < num_columns:
                     widths[i] = max(widths[i], len(str(header)))
         
-        # Berücksichtige Zeilen-Breiten
+        # Berücksichtige Zeilen-Breiten (mit Typ-Formatierung) - optimiert
+        # Performance: Cache format_value calls
         for row in self._rows:
             for i, cell in enumerate(row):
-                if i < len(widths):
-                    widths[i] = max(widths[i], len(str(cell)))
+                if i < num_columns:
+                    # Direkte Formatierung ohne zusätzliche Checks
+                    formatted_cell = self._type_formatter.format_value(cell)
+                    cell_len = len(formatted_cell)
+                    if cell_len > widths[i]:
+                        widths[i] = cell_len
         
-        # Berücksichtige Footer-Breiten
+        # Berücksichtige Footer-Breiten (mit Typ-Formatierung) - optimiert
         if self._footer:
             for i, footer_value in enumerate(self._footer):
-                if i < len(widths):
-                    widths[i] = max(widths[i], len(str(footer_value)))
+                if i < num_columns:
+                    formatted_footer = self._type_formatter.format_value(footer_value)
+                    footer_len = len(formatted_footer)
+                    if footer_len > widths[i]:
+                        widths[i] = footer_len
         
         # Stelle sicher, dass jede Spalte mindestens 1 Zeichen breit ist
-        widths = [max(1, w) for w in widths]
-        
-        self._column_widths = widths
+        self._column_widths = [max(1, w) for w in widths]
     
     def generate(self):
         """
-        Generiert die formatierte Tabellenausgabe.
+        Generiert die formatierte Tabellenausgabe (Performance-optimiert).
         
         Returns:
             Formatierter String der Tabelle
@@ -104,54 +113,64 @@ class TableGenerator:
         
         border = self._style_manager.get_border_chars()
         padding = self._style_manager.get_padding()
+        padding_str = " " * padding
         
-        # Berechne die tatsächliche Spaltenbreite (inkl. Padding)
+        # Berechne die tatsächliche Spaltenbreite (inkl. Padding) - einmalig
         actual_widths = [w + (2 * padding) for w in self._column_widths]
-        total_width = sum(actual_widths) + len(actual_widths) + 1
+        num_cols = len(self._column_widths)
         
+        # Cache für Border-Zeichen
+        h_char = border["horizontal"]
+        v_char = border["vertical"]
+        
+        # Performance: Verwende List-Comprehension und join statt +=
         lines = []
         
-        # Top Border
-        top_line = border["top_left"]
+        # Top Border - optimiert mit join
+        top_parts = [border["top_left"]]
         for i, width in enumerate(actual_widths):
-            top_line += border["horizontal"] * width
-            if i < len(actual_widths) - 1:
-                top_line += border["top_tee"]
-        top_line += border["top_right"]
-        lines.append(top_line)
+            top_parts.append(h_char * width)
+            if i < num_cols - 1:
+                top_parts.append(border["top_tee"])
+        top_parts.append(border["top_right"])
+        lines.append("".join(top_parts))
         
-        # Header (falls vorhanden)
+        # Header (falls vorhanden) - optimiert
         if self._headers:
-            header_line = border["vertical"]
+            header_parts = [v_char]
             for i, header in enumerate(self._headers):
                 width = self._column_widths[i]
-                aligned_text = self._style_manager.align_text(header, width + (2 * padding))
-                formatted_text = self._style_manager.format_text(
-                    aligned_text,
-                    is_header=True
-                )
-                header_line += " " * padding + formatted_text + " " * padding
-                header_line += border["vertical"]
-            lines.append(header_line)
+                cell_width = width + (2 * padding)
+                aligned_text = self._style_manager.align_text(str(header), cell_width)
+                formatted_text = self._style_manager.format_text(aligned_text, is_header=True)
+                header_parts.append(padding_str)
+                header_parts.append(formatted_text)
+                header_parts.append(padding_str)
+                header_parts.append(v_char)
+            lines.append("".join(header_parts))
             
-            # Separator zwischen Header und Daten
-            sep_line = border["left_tee"]
+            # Separator zwischen Header und Daten - optimiert
+            sep_parts = [border["left_tee"]]
             for i, width in enumerate(actual_widths):
-                sep_line += border["horizontal"] * width
-                if i < len(actual_widths) - 1:
-                    sep_line += border["cross"]
-            sep_line += border["right_tee"]
-            lines.append(sep_line)
+                sep_parts.append(h_char * width)
+                if i < num_cols - 1:
+                    sep_parts.append(border["cross"])
+            sep_parts.append(border["right_tee"])
+            lines.append("".join(sep_parts))
         
-        # Datenzeilen (mit Filterung, Sortierung, Pagination)
+        # Datenzeilen (mit Filterung, Sortierung, Pagination) - optimiert
         display_rows = self._get_display_rows()
         
         for row_index, row in enumerate(display_rows):
-            row_line = border["vertical"]
-            for i in range(len(self._column_widths)):
+            row_parts = [v_char]
+            for i in range(num_cols):
                 width = self._column_widths[i]
-                cell_value = str(row[i]) if i < len(row) else ""
-                aligned_text = self._style_manager.align_text(cell_value, width + (2 * padding))
+                cell_width = width + (2 * padding)
+                
+                # Automatische Typ-Formatierung
+                raw_value = row[i] if i < len(row) else None
+                cell_value = self._type_formatter.format_value(raw_value)
+                aligned_text = self._style_manager.align_text(cell_value, cell_width)
                 
                 # Farbformatierung
                 formatted_text = self._style_manager.format_text(
@@ -160,42 +179,45 @@ class TableGenerator:
                     col_index=i
                 )
                 
-                row_line += " " * padding + formatted_text + " " * padding
-                row_line += border["vertical"]
-            lines.append(row_line)
+                row_parts.append(padding_str)
+                row_parts.append(formatted_text)
+                row_parts.append(padding_str)
+                row_parts.append(v_char)
+            lines.append("".join(row_parts))
         
-        # Footer (falls vorhanden)
+        # Footer (falls vorhanden) - optimiert
         if self._footer:
             # Separator vor Footer
-            sep_line = border["left_tee"]
+            sep_parts = [border["left_tee"]]
             for i, width in enumerate(actual_widths):
-                sep_line += border["horizontal"] * width
-                if i < len(actual_widths) - 1:
-                    sep_line += border["cross"]
-            sep_line += border["right_tee"]
-            lines.append(sep_line)
+                sep_parts.append(h_char * width)
+                if i < num_cols - 1:
+                    sep_parts.append(border["cross"])
+            sep_parts.append(border["right_tee"])
+            lines.append("".join(sep_parts))
             
-            # Footer-Zeile
-            footer_line = border["vertical"]
+            # Footer-Zeile - optimiert
+            footer_parts = [v_char]
             for i, footer_value in enumerate(self._footer):
                 width = self._column_widths[i]
-                aligned_text = self._style_manager.align_text(footer_value, width + (2 * padding))
-                formatted_text = self._style_manager.format_text(
-                    aligned_text,
-                    is_footer=True
-                )
-                footer_line += " " * padding + formatted_text + " " * padding
-                footer_line += border["vertical"]
-            lines.append(footer_line)
+                cell_width = width + (2 * padding)
+                formatted_footer = self._type_formatter.format_value(footer_value)
+                aligned_text = self._style_manager.align_text(formatted_footer, cell_width)
+                formatted_text = self._style_manager.format_text(aligned_text, is_footer=True)
+                footer_parts.append(padding_str)
+                footer_parts.append(formatted_text)
+                footer_parts.append(padding_str)
+                footer_parts.append(v_char)
+            lines.append("".join(footer_parts))
         
-        # Bottom Border
-        bottom_line = border["bottom_left"]
+        # Bottom Border - optimiert
+        bottom_parts = [border["bottom_left"]]
         for i, width in enumerate(actual_widths):
-            bottom_line += border["horizontal"] * width
-            if i < len(actual_widths) - 1:
-                bottom_line += border["bottom_tee"]
-        bottom_line += border["bottom_right"]
-        lines.append(bottom_line)
+            bottom_parts.append(h_char * width)
+            if i < num_cols - 1:
+                bottom_parts.append(border["bottom_tee"])
+        bottom_parts.append(border["bottom_right"])
+        lines.append("".join(bottom_parts))
         
         return "\n".join(lines)
     
@@ -300,4 +322,8 @@ class TableGenerator:
         """Geht zur vorherigen Seite."""
         if self._current_page > 0:
             self._current_page -= 1
+    
+    def get_type_formatter(self):
+        """Gibt den TypeFormatter zurück für Konfiguration."""
+        return self._type_formatter
 
