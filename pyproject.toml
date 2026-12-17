@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.7"
 license = {text = "MIT"}
 authors = [
-    {name = "Your Name", email = "your.email@example.com"},
+    {name = "Christian Gonka"},
 ]
 keywords = ["console", "table", "terminal", "cli", "formatting", "display", "rich", "pandas", "performance", "fast"]
 classifiers = [
@@ -42,10 +42,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yourusername/gridforge"
-Documentation = "https://github.com/yourusername/gridforge#readme"
-Repository = "https://github.com/yourusername/gridforge"
-Issues = "https://github.com/yourusername/gridforge/issues"
+Homepage = "https://github.com/Mussgrossoos/PythonTables"
+Documentation = "https://github.com/Mussgrossoos/PythonTables#readme"
+Repository = "https://github.com/Mussgrossoos/PythonTables"
+Issues = "https://github.com/Mussgrossoos/PythonTables/issues"
 
 [tool.setuptools]
 packages = ["gridforge"]

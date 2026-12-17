@@ -16,7 +16,7 @@ Ein umfassendes Tutorial für den Einstieg in die Console Table Library.
 ### Installation
 
 ```bash
-pip install console-table-lib
+pip install gridforge
 ```
 
 ### Erste Tabelle

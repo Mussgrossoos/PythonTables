@@ -20,7 +20,7 @@ Das installiert die Bibliothek lokal für Entwicklung.
 Nachdem du das Repository auf GitHub hochgeladen hast:
 
 ```bash
-pip install git+https://github.com/YOUR_USERNAME/gridforge.git
+pip install git+https://github.com/Mussgrossoos/PythonTables.git
 ```
 
 ### Option 3: Auf PyPI veröffentlichen (für `pip install gridforge`)

@@ -23,10 +23,10 @@ Nachdem du das Repository auf GitHub hochgeladen hast:
 
 ```bash
 # Von GitHub installieren
-pip install git+https://github.com/YOUR_USERNAME/console-table.git
+pip install git+https://github.com/Mussgrossoos/PythonTables.git
 
 # Oder mit spezifischer Version
-pip install git+https://github.com/YOUR_USERNAME/console-table.git@v2.0.0
+pip install git+https://github.com/Mussgrossoos/PythonTables.git@v2.0.0
 ```
 
 **Vorteil:** Andere können die Bibliothek direkt von GitHub installieren
@@ -66,7 +66,7 @@ pip install -e .
 ### Für Verteilung (nach GitHub-Upload):
 ```bash
 # Andere können dann installieren mit:
-pip install git+https://github.com/YOUR_USERNAME/console-table.git
+pip install git+https://github.com/Mussgrossoos/PythonTables.git
 ```
 
 ### Für öffentliche Verteilung:

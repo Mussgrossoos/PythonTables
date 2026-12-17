@@ -20,12 +20,11 @@ with open("gridforge/__init__.py", "r", encoding="utf-8") as f:
 setup(
     name="gridforge",
     version=version.get("__version__", "3.0.0"),
-    author="Your Name",
-    author_email="your.email@example.com",
+    author="Christian Gonka",
     description="Eine extrem schnelle und moderne Python-Bibliothek zur Erstellung von gut formatierten Tabellen in der Konsole",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/yourusername/gridforge",
+    url="https://github.com/Mussgrossoos/PythonTables",
     packages=find_packages(),
     classifiers=[
         "Development Status :: 4 - Beta",
@@ -57,9 +56,9 @@ setup(
     },
     keywords="console table terminal cli formatting display rich pandas performance fast",
     project_urls={
-        "Bug Reports": "https://github.com/yourusername/gridforge/issues",
-        "Source": "https://github.com/yourusername/gridforge",
-        "Documentation": "https://github.com/yourusername/gridforge#readme",
+        "Bug Reports": "https://github.com/Mussgrossoos/PythonTables/issues",
+        "Source": "https://github.com/Mussgrossoos/PythonTables",
+        "Documentation": "https://github.com/Mussgrossoos/PythonTables#readme",
     },
 )
 

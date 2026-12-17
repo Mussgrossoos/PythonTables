@@ -55,8 +55,8 @@ pip install gridforge
 ### Aus dem Quellcode
 
 ```bash
-git clone https://github.com/yourusername/gridforge.git
-cd gridforge
+git clone https://github.com/Mussgrossoos/PythonTables.git
+cd PythonTables
 pip install -e .
 ```
 
@@ -589,7 +589,7 @@ Dieses Projekt ist unter der MIT-Lizenz lizenziert - siehe [LICENSE](LICENSE) f�
 
 ## 📧 Support
 
-Bei Fragen oder Anregungen öffne bitte ein [Issue](https://github.com/yourusername/gridforge/issues).
+Bei Fragen oder Anregungen öffne bitte ein [Issue](https://github.com/Mussgrossoos/PythonTables/issues).
 
 ## 📚 Weitere Ressourcen
 

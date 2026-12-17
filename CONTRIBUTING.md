@@ -6,7 +6,7 @@ Vielen Dank für dein Interesse, zu Console Table Library beizutragen! 🎉
 
 ### Fehler melden
 
-Wenn du einen Fehler findest, öffne bitte ein [Issue](https://github.com/yourusername/console-table/issues) mit:
+Wenn du einen Fehler findest, öffne bitte ein [Issue](https://github.com/Mussgrossoos/PythonTables/issues) mit:
 - Einer klaren Beschreibung des Problems
 - Schritten zur Reproduktion
 - Erwartetem vs. tatsächlichem Verhalten
@@ -14,7 +14,7 @@ Wenn du einen Fehler findest, öffne bitte ein [Issue](https://github.com/yourus
 
 ### Feature-Requests
 
-Wir freuen uns über neue Ideen! Öffne ein [Issue](https://github.com/yourusername/console-table/issues) und beschreibe:
+Wir freuen uns über neue Ideen! Öffne ein [Issue](https://github.com/Mussgrossoos/PythonTables/issues) und beschreibe:
 - Das gewünschte Feature
 - Den Anwendungsfall
 - Warum es nützlich wäre
